@@ -1,6 +1,6 @@
 # k-event-signal
 
-K1090 · 信号描述符 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1090 · 信号描述符 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 信号描述符（signalfd）模型，仅读取订阅掩码内且处于待决位图的最低位信号并清除对应待决位。
 
@@ -11,7 +11,7 @@ K1090 · 信号描述符 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_signal;`：
 
 ```sh
-k add kense-labs/k-event-signal --version "^0.1.0"
+k add kense-labs/k-event-signal --version "^0.1.1"
 k lock
 k audit
 ```
