@@ -9,5 +9,8 @@ fn main() {
     let none = event_signal::read_signal(s);
     assert(!none.ok && none.rc == 1);
     assert(event_signal::signal_diagnostic(none.rc) == "no subscribed pending signal");
+    var hi = event_signal::SignalFd { mask: 1 << 20, pending: 1 << 20 };
+    let e_hi = event_signal::read_signal(hi);
+    assert(!e_hi.ok && e_hi.rc == 1);
     print("E2E OK");
 }
