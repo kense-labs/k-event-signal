@@ -1,4 +1,4 @@
-namespace core;
+namespace event_signal_core;
 
 import std;
 

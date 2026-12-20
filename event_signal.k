@@ -1,7 +1,7 @@
 namespace event_signal;
 
 import std;
-import .internal.core;
+import .internal.event_signal_core;
 
 struct SignalFd {
     mask:    i64 = 0,
@@ -24,7 +24,7 @@ fn read_signal(s: SignalFd&) -> SignalRead {
     if deliverable <= 0 {
         return SignalRead { ok: false, rc: 1, signo: 0 };
     }
-    let bit = core::lowest_bit_index(deliverable);
+    let bit = event_signal_core::lowest_bit_index(deliverable);
     if bit < 0 {
         return SignalRead { ok: false, rc: 1, signo: 0 };
     }
