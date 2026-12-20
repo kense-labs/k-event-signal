@@ -1,0 +1,8 @@
+{
+  "scope": "信号描述符（signalfd）模型，仅读取订阅掩码内且处于待决位图的最低位信号并清除对应待决位。",
+  "domain": "订阅掩码 0..7 与待决位图 0..7 组合共 48 组信号读取与清除校验。",
+  "mutant": [
+    "    let deliverable = s.mask & s.pending;",
+    "    let deliverable = s.pending;"
+  ]
+}
