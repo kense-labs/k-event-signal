@@ -14,12 +14,12 @@ struct SignalRead {
     signo: i64  = 0,
 }
 
-fn signal_diagnostic(rc: i64) -> const u8[:] {
+inline fn signal_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "no subscribed pending signal";
 }
 
-fn read_signal(s: SignalFd&) -> SignalRead {
+inline fn read_signal(s: SignalFd&) -> SignalRead {
     let deliverable = s.mask & s.pending;
     if deliverable <= 0 {
         return SignalRead { ok: false, rc: 1, signo: 0 };

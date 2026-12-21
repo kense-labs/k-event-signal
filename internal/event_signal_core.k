@@ -2,7 +2,7 @@ namespace event_signal_core;
 
 import std;
 
-fn lowest_bit_index(bits: i64) -> i64 {
+inline fn lowest_bit_index(bits: i64) -> i64 {
     for i in 0..16 {
         if ((bits >> i) & 1) != 0 { return i; }
     }
